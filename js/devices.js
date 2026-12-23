@@ -1,92 +1,235 @@
-const UNIT = 40;
+const keySize = 40;
 
-const KEY_ROWS = [
-  ['Esc', null, 'F1', 'F2', 'F3', 'F4', [null, 0.5], 'F5', 'F6', 'F7', 'F8', [null, 0.5], 'F9', 'F10', 'F11', 'F12', [null, 0.25], 'PrtSc', 'ScrLk', 'Pause'],
-  ['`', '1', '2', '3', '4', '5', '6', '7', '8', '9', '0', '-', '=', ['Backspace', 2], [null, 0.25], 'Insert', 'Home', 'PgUp', [null, 0.25], 'Num Lock', 'Num /', 'Num *', 'Num -'],
-  [['Tab', 1.5], 'Q', 'W', 'E', 'R', 'T', 'Y', 'U', 'I', 'O', 'P', '[', ']', ['\\', 1.5], [null, 0.25], 'Delete', 'End', 'PgDn', [null, 0.25], 'Num 7', 'Num 8', 'Num 9', ['Num +', 1, 2]],
-  [['Caps', 1.75], 'A', 'S', 'D', 'F', 'G', 'H', 'J', 'K', 'L', ';', "'", ['Enter', 2.25], [null, 3.5], 'Num 4', 'Num 5', 'Num 6'],
-  [['Shift', 2.25], 'Z', 'X', 'C', 'V', 'B', 'N', 'M', ',', '.', '/', ['Right Shift', 2.75], [null, 1.25], 'Up', [null, 1.25], 'Num 1', 'Num 2', 'Num 3', ['Num Enter', 1, 2]],
-  [['Ctrl', 1.25], ['Win', 1.25], ['Alt', 1.25], ['Space', 6.25], ['Right Alt', 1.25], ['Right Win', 1.25], ['Menu', 1.25], ['Right Ctrl', 1.25], [null, 0.25], 'Left', 'Down', 'Right', [null, 0.25], ['Num 0', 2], 'Num .']
+const keyboardRows = [
+  [
+    { name: 'Esc' }, { gap: 1 }, { name: 'F1' }, { name: 'F2' }, { name: 'F3' },
+    { name: 'F4' }, { gap: 0.5 }, { name: 'F5' }, { name: 'F6' }, { name: 'F7' },
+    { name: 'F8' }, { gap: 0.5 }, { name: 'F9' }, { name: 'F10' }, { name: 'F11' },
+    { name: 'F12' }, { gap: 0.25 }, { name: 'PrtSc' }, { name: 'ScrLk' }, { name: 'Pause' }
+  ],
+  [
+    { name: '`' }, { name: '1' }, { name: '2' }, { name: '3' }, { name: '4' },
+    { name: '5' }, { name: '6' }, { name: '7' }, { name: '8' }, { name: '9' },
+    { name: '0' }, { name: '-' }, { name: '=' }, { name: 'Backspace', width: 2 }, { gap: 0.25 },
+    { name: 'Insert' }, { name: 'Home' }, { name: 'PgUp' }, { gap: 0.25 }, { name: 'Num Lock' },
+    { name: 'Num /' }, { name: 'Num *' }, { name: 'Num -' }
+  ],
+  [
+    { name: 'Tab', width: 1.5 }, { name: 'Q' }, { name: 'W' }, { name: 'E' }, { name: 'R' },
+    { name: 'T' }, { name: 'Y' }, { name: 'U' }, { name: 'I' }, { name: 'O' },
+    { name: 'P' }, { name: '[' }, { name: ']' }, { name: '\\', width: 1.5 }, { gap: 0.25 },
+    { name: 'Delete' }, { name: 'End' }, { name: 'PgDn' }, { gap: 0.25 }, { name: 'Num 7' },
+    { name: 'Num 8' }, { name: 'Num 9' }, { name: 'Num +', height: 2 }
+  ],
+  [
+    { name: 'Caps', width: 1.75 }, { name: 'A' }, { name: 'S' }, { name: 'D' }, { name: 'F' },
+    { name: 'G' }, { name: 'H' }, { name: 'J' }, { name: 'K' }, { name: 'L' },
+    { name: ';' }, { name: "'" }, { name: 'Enter', width: 2.25 }, { gap: 3.5 }, { name: 'Num 4' },
+    { name: 'Num 5' }, { name: 'Num 6' }
+  ],
+  [
+    { name: 'Shift', width: 2.25 }, { name: 'Z' }, { name: 'X' }, { name: 'C' }, { name: 'V' },
+    { name: 'B' }, { name: 'N' }, { name: 'M' }, { name: ',' }, { name: '.' },
+    { name: '/' }, { name: 'Right Shift', width: 2.75 }, { gap: 1.25 }, { name: 'Up' }, { gap: 1.25 },
+    { name: 'Num 1' }, { name: 'Num 2' }, { name: 'Num 3' }, { name: 'Num Enter', height: 2 }
+  ],
+  [
+    { name: 'Ctrl', width: 1.25 }, { name: 'Win', width: 1.25 }, { name: 'Alt', width: 1.25 }, { name: 'Space', width: 6.25 }, { name: 'Right Alt', width: 1.25 },
+    { name: 'Right Win', width: 1.25 }, { name: 'Menu', width: 1.25 }, { name: 'Right Ctrl', width: 1.25 }, { gap: 0.25 }, { name: 'Left' },
+    { name: 'Down' }, { name: 'Right' }, { gap: 0.25 }, { name: 'Num 0', width: 2 }, { name: 'Num .' }
+  ]
 ];
 
-const KEY_CAPS = {
-  'Up': '↑', 'Down': '↓', 'Left': '←', 'Right': '→',
-  'Backspace': 'Back', 'Insert': 'Ins', 'Delete': 'Del',
-  'Right Shift': 'Shift', 'Right Ctrl': 'Ctrl', 'Right Alt': 'Alt', 'Right Win': 'Win',
+const shortKeyNames = {
+  'Up': '↑',
+  'Down': '↓',
+  'Left': '←',
+  'Right': '→',
+  'Backspace': 'Back',
+  'Insert': 'Ins',
+  'Delete': 'Del',
+  'Right Shift': 'Shift',
+  'Right Ctrl': 'Ctrl',
+  'Right Alt': 'Alt',
+  'Right Win': 'Win',
+  'Num Lock': 'Num',
   'Num Enter': 'Ent'
 };
 
-const KEY_ALIASES = {
-  'up arrow': 'up', 'arrow up': 'up', 'down arrow': 'down', 'arrow down': 'down',
-  'left arrow': 'left', 'arrow left': 'left', 'right arrow': 'right', 'arrow right': 'right',
-  'spacebar': 'space', 'left shift': 'shift', 'left ctrl': 'ctrl', 'left alt': 'alt',
-  'caps lock': 'caps', 'page up': 'pgup', 'page down': 'pgdn', 'return': 'enter', 'escape': 'esc',
+const otherKeyNames = {
+  'up arrow': 'up',
+  'arrow up': 'up',
+  'down arrow': 'down',
+  'arrow down': 'down',
+  'left arrow': 'left',
+  'arrow left': 'left',
+  'right arrow': 'right',
+  'arrow right': 'right',
+  'spacebar': 'space',
+  'left shift': 'shift',
+  'left ctrl': 'ctrl',
+  'left alt': 'alt',
+  'caps lock': 'caps',
+  'page up': 'pgup',
+  'page down': 'pgdn',
+  'return': 'enter',
+  'escape': 'esc',
   'numlock': 'num lock'
 };
 
-const BUTTON_ALIASES = {
-  'm1': 'left click', 'left': 'left click', 'm2': 'right click', 'right': 'right click',
-  'm3': 'middle click', 'middle': 'middle click', 'scroll wheel': 'middle click'
-};
-
-function keyName(key) {
-  const name = String(key).trim().toLowerCase().replace(/^num(?:pad)? ?(?=[^l]|lock)/, 'num ');
-  return KEY_ALIASES[name] || name;
+function fixKeyName(key) {
+  let name = String(key).trim().toLowerCase();
+  if (otherKeyNames[name]) {
+    return otherKeyNames[name];
+  }
+  if (name.startsWith('numpad')) {
+    name = 'num ' + name.replace('numpad', '').trim();
+  } else if (name.startsWith('num') && !name.startsWith('num ')) {
+    name = 'num ' + name.replace('num', '');
+  }
+  return name;
 }
 
-function drawKey(x, y, width, height, text, used) {
-  return `<g class="key${used ? ' used' : ''}">` +
-    `<rect x="${x + 2}" y="${y + 2}" width="${width - 4}" height="${height - 4}" rx="3"/>` +
-    `<text x="${x + width / 2}" y="${y + height / 2 + 4}">${escapeHtml(text)}</text></g>`;
+function fixButtonName(button) {
+  const name = String(button).trim().toLowerCase();
+  if (name === 'left' || name === 'm1') {
+    return 'left click';
+  }
+  if (name === 'right' || name === 'm2') {
+    return 'right click';
+  }
+  if (name === 'middle' || name === 'm3' || name === 'scroll wheel') {
+    return 'middle click';
+  }
+  return name;
+}
+
+function getKeyText(name) {
+  if (shortKeyNames[name]) {
+    return shortKeyNames[name];
+  }
+  return name.replace('Num ', '');
+}
+
+function drawKey(x, y, width, height, text, isPressed) {
+  let className = 'key';
+  if (isPressed) {
+    className = 'key pressed';
+  }
+
+  let html = '<g class="' + className + '">';
+  html += '<rect x="' + (x + 2) + '" y="' + (y + 2) + '" width="' + (width - 4) + '" height="' + (height - 4) + '" rx="3"/>';
+  html += '<text x="' + (x + width / 2) + '" y="' + (y + height / 2 + 4) + '">' + cleanText(text) + '</text>';
+  html += '</g>';
+  return html;
 }
 
 function drawKeyboard(keys) {
-  const used = keys.map(keyName);
-  let svg = '';
-  KEY_ROWS.forEach((row, index) => {
-    const y = index * UNIT + (index ? 10 : 0);
+  const pressedKeys = [];
+  for (let i = 0; i < keys.length; i++) {
+    pressedKeys.push(fixKeyName(keys[i]));
+  }
+
+  let html = '<svg class="input-picture keyboard-picture" viewBox="-8 -8 916 266" role="img" aria-label="Keyboard">';
+
+  for (let i = 0; i < keyboardRows.length; i++) {
+    const row = keyboardRows[i];
     let x = 0;
-    row.forEach(key => {
-      const [name, width = 1, height = 1] = Array.isArray(key) ? key : [key];
-      if (name) {
-        const cap = KEY_CAPS[name] || name.replace(/^Num (?!Lock)/, '').replace('Num Lock', 'Num');
-        svg += drawKey(x * UNIT, y, width * UNIT, height * UNIT, cap, used.includes(name.toLowerCase()));
+    let y = i * keySize;
+    if (i > 0) {
+      y = y + 10;
+    }
+
+    for (let j = 0; j < row.length; j++) {
+      const key = row[j];
+      if (key.gap) {
+        x = x + key.gap * keySize;
+        continue;
       }
-      x += width;
-    });
-  });
-  return `<svg class="input-image input-image-keyboard" viewBox="-8 -8 ${22.5 * UNIT + 16} ${6 * UNIT + 26}" role="img" aria-label="Keyboard">${svg}</svg>`;
+
+      let width = keySize;
+      let height = keySize;
+      if (key.width) {
+        width = key.width * keySize;
+      }
+      if (key.height) {
+        height = key.height * keySize;
+      }
+
+      const isPressed = pressedKeys.includes(key.name.toLowerCase());
+      html += drawKey(x, y, width, height, getKeyText(key.name), isPressed);
+      x = x + width;
+    }
+  }
+
+  html += '</svg>';
+  return html;
 }
 
 function drawKeypad(keys, keyCount) {
-  const used = keys.map(key => Number(String(key).replace(/\D/g, '')));
-  const count = Math.max(Number(keyCount) || 3, ...used);
-  const width = count * UNIT + 16;
-  let svg = '';
-  for (let i = 0; i < count; i++) {
-    svg += drawKey(i * UNIT, 0, UNIT, UNIT, String(i + 1), used.includes(i + 1));
+  const pressedKeys = [];
+  let count = 3;
+  if (Number(keyCount) > 0) {
+    count = Number(keyCount);
   }
-  return `<svg class="input-image" style="width:${width}px" viewBox="-8 -8 ${width} ${UNIT + 16}" role="img" aria-label="Keypad">${svg}</svg>`;
+
+  for (let i = 0; i < keys.length; i++) {
+    const number = Number(String(keys[i]).replace(/[^0-9]/g, ''));
+    pressedKeys.push(number);
+    if (number > count) {
+      count = number;
+    }
+  }
+
+  const width = count * keySize + 16;
+  let html = '<svg class="input-picture" style="width:' + width + 'px" viewBox="-8 -8 ' + width + ' 56" role="img" aria-label="Keypad">';
+  for (let number = 1; number <= count; number++) {
+    html += drawKey((number - 1) * keySize, 0, keySize, keySize, number, pressedKeys.includes(number));
+  }
+  html += '</svg>';
+  return html;
 }
 
 function drawMouse(buttons) {
-  const used = buttons.map(button => {
-    const name = String(button).trim().toLowerCase();
-    return BUTTON_ALIASES[name] || name;
-  });
-  const cls = name => used.includes(name) ? 'key used' : 'key';
-  return `<svg class="input-image" style="width:130px" viewBox="0 0 130 196" role="img" aria-label="Mouse">
-<g class="key"><path d="M15 84v46a50 50 0 0 0 100 0V84z"/></g>
-<g class="${cls('left click')}"><path d="M63 10a48 48 0 0 0-48 48v22h48z"/></g>
-<g class="${cls('right click')}"><path d="M67 10a48 48 0 0 1 48 48v22H67z"/></g>
-<g class="${cls('middle click')} wheel"><rect x="58" y="30" width="14" height="32" rx="7"/></g>
-</svg>`;
+  let leftClass = 'key';
+  let rightClass = 'key';
+  let middleClass = 'key';
+
+  for (let i = 0; i < buttons.length; i++) {
+    const button = fixButtonName(buttons[i]);
+    if (button === 'left click') {
+      leftClass = 'key pressed';
+    }
+    if (button === 'right click') {
+      rightClass = 'key pressed';
+    }
+    if (button === 'middle click') {
+      middleClass = 'key pressed';
+    }
+  }
+
+  let html = '<svg class="input-picture" style="width:130px" viewBox="0 0 130 196" role="img" aria-label="Mouse">';
+  html += '<g class="key"><path d="M15 84v46a50 50 0 0 0 100 0V84z"/></g>';
+  html += '<g class="' + leftClass + '"><path d="M63 10a48 48 0 0 0-48 48v22h48z"/></g>';
+  html += '<g class="' + rightClass + '"><path d="M67 10a48 48 0 0 1 48 48v22H67z"/></g>';
+  html += '<g class="' + middleClass + '"><rect x="58" y="30" width="14" height="32" rx="7"/></g>';
+  html += '</svg>';
+  return html;
 }
 
-function drawDevice(input, keys) {
-  if (!keys.length) return '';
-  if (input.device === 'keyboard') return drawKeyboard(keys);
-  if (input.device === 'keypad') return drawKeypad(keys, input.keyCount);
-  if (input.device === 'mouse') return drawMouse(keys);
+function drawInput(input) {
+  const keys = getKeys(input);
+  if (keys.length === 0) {
+    return '';
+  }
+  if (input.device === 'keyboard') {
+    return drawKeyboard(keys);
+  }
+  if (input.device === 'keypad') {
+    return drawKeypad(keys, input.keyCount);
+  }
+  if (input.device === 'mouse') {
+    return drawMouse(keys);
+  }
   return '';
 }

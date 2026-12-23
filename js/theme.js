@@ -1,8 +1,19 @@
-let theme = null;
+let theme = '';
+
 try {
   theme = localStorage.getItem('theme');
-} catch (e) {}
-if (!theme) {
-  theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+} catch (error) {
+  console.log(error);
 }
-document.documentElement.classList.add('theme--' + theme);
+
+if (!theme) {
+  if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+    theme = 'dark';
+  } else {
+    theme = 'light';
+  }
+}
+
+if (theme === 'dark') {
+  document.documentElement.classList.add('dark-mode');
+}

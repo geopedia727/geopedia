@@ -1,53 +1,50 @@
 <!DOCTYPE html>
-<html class="client-js" lang="en" dir="ltr">
+<html lang="en">
 <head>
-<meta charset="UTF-8">
-<base href="/">
-<title>geopedia</title>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="liquipedia ripoff">
-<link rel="stylesheet" href="css/style.css?v=2">
-<script src="js/theme.js?v=2"></script>
-<script src="js/devices.js?v=2" defer></script>
-<script src="js/site.js?v=2" defer></script>
+  <meta charset="UTF-8">
+  <base href="/">
+  <title>geopedia</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="liquipedia ripoff">
+  <link rel="stylesheet" href="css/style.css?v=3">
+  <script src="js/theme.js?v=3"></script>
+  <script src="js/devices.js?v=3" defer></script>
+  <script src="js/site.js?v=3" defer></script>
 </head>
-<body class="mediawiki ltr ns-0 page-Player">
-<header>
-<nav class="navbar navbar-default" id="slide-nav">
-<div class="container">
-<div class="navbar-header"><a class="navbar-brand" href="/">geopedia</a></div>
-<ul class="nav navbar-nav">
-<li><a href="/">Main Page</a></li>
-<li><a href="/players">Players</a></li>
-</ul>
-<form class="navbar-form navbar-search" id="searchform" action="/players" role="search">
-<input type="search" class="form-control" id="searchInput" name="q" placeholder="Search..." aria-label="Search" autocomplete="off">
-<div class="tt-menu" id="searchResults" hidden></div>
-</form>
-<button type="button" class="btn btn-theme" id="themeToggle">Theme</button>
-</div>
-</nav>
-</header>
-<div class="container">
-<div id="main-content">
-<ul class="nav nav-tabs navigation-not-searchable" id="p-views" hidden></ul>
-<div id="content" class="mw-body" role="main">
-<h1 id="firstHeading" class="firstHeading" lang="en">&nbsp;</h1>
-<div id="bodyContent" class="mw-body-content">
-<div id="mw-content-text" lang="en" dir="ltr" class="mw-content-ltr">
-<div class="mw-parser-output">
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<footer id="footer" role="contentinfo">
-<div class="container">
-<ul id="footer-info">
-<li>Not affiliated with RobTop Games or Liquipedia.</li>
-</ul>
-</div>
-</footer>
+<body id="playerPage">
+  <header>
+    <nav class="navbar">
+      <div class="container">
+        <a class="logo" href="/">geopedia</a>
+        <ul class="nav nav-links">
+          <li><a href="/">Main Page</a></li>
+          <li><a href="/players">Players</a></li>
+        </ul>
+        <form class="search-bar" id="searchForm" action="/players">
+          <input type="search" class="text-box" id="searchBox" name="q" placeholder="Search..." aria-label="Search" autocomplete="off">
+          <div class="search-results" id="searchResults" hidden></div>
+        </form>
+        <button type="button" class="theme-button" id="themeButton">Theme</button>
+      </div>
+    </nav>
+  </header>
+
+  <div class="container">
+    <div class="main">
+      <ul class="nav tabs" id="tabs" hidden></ul>
+      <div class="content">
+        <h1 class="page-title" id="pageTitle">&nbsp;</h1>
+        <div class="page-content" id="pageContent"></div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container">
+      <ul>
+        <li>Not affiliated with RobTop Games or Liquipedia.</li>
+      </ul>
+    </div>
+  </footer>
 </body>
 </html>

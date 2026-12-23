@@ -107,6 +107,7 @@ a:hover {
 }
 
 .form-control {
+  height: 32px;
   padding: 4px 8px;
   border: 1px solid var(--border);
   background: var(--content);
@@ -413,6 +414,12 @@ kbd {
   flex-wrap: wrap;
   gap: 8px 16px;
   margin-bottom: 14px;
+}
+
+.filter-form label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
 }
 
 .input-settings {

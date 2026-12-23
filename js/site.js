@@ -104,6 +104,13 @@ function searchPlayers(players, query) {
     [player.id, player.name, player.realName].some(value => value && value.toLowerCase().includes(text)));
 }
 
+function usesInputNamed(player, query) {
+  const words = query.trim().toLowerCase().split(/\s+/);
+  const { keyboard, keypad, mouse } = player.hardware || {};
+  const names = [keyboard, keypad, mouse, ...playerInputs(player).flatMap(input => [input.label, input.model])];
+  return names.some(name => name && words.every(word => String(name).toLowerCase().includes(word)));
+}
+
 function rapidTriggerStatus(player) {
   const settings = playerInputs(player).map(input => input.rapidTrigger).filter(Boolean);
   if (!settings.length) return '-';
@@ -270,18 +277,20 @@ async function renderPlayer() {
 async function renderPlayerList() {
   const players = await loadPlayers();
   const form = byId('filterForm');
-  const { q, device, country } = form.elements;
+  const { q, input, device, country } = form.elements;
   const params = new URLSearchParams(location.search);
   const sorted = [...players].sort((a, b) => a.name.localeCompare(b.name));
 
   allDevices(players).forEach(value => device.add(new Option(deviceName(value), value)));
   allCountries(players).forEach(value => country.add(new Option(countryName(value), value)));
   q.value = params.get('q') || '';
+  input.value = params.get('input') || '';
   if (allDevices(players).includes(params.get('device'))) device.value = params.get('device');
   if (allCountries(players).includes(params.get('country'))) country.value = params.get('country');
 
   function update() {
     byId('playerTable').innerHTML = playerTable(searchPlayers(sorted, q.value).filter(player =>
+      (!input.value.trim() || usesInputNamed(player, input.value)) &&
       (!device.value || usesDevice(player, device.value)) &&
       (!country.value || player.country === country.value)));
   }

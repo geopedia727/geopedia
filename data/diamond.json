@@ -15,7 +15,6 @@
       "device": "keyboard",
       "label": "Wooting 80HE",
       "keys": [
-        "Up"
       ],
       "switches": "Unknown",
       "pollingRate": "8000 Hz",

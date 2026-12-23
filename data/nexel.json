@@ -14,6 +14,9 @@
     {
       "device": "keypad",
       "label": "Wooting UwU",
+      "keys": [
+        "Key 3"
+      ],
       "keyCount": 3,
       "switches": "WS Flux Cullinan 35gf Magnetic Switches",
       "pollingRate": "1000 Hz",

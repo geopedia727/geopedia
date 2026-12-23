@@ -1,0 +1,35 @@
+{
+  "name": "cudby",
+  "country": "CA",
+  "links": {
+    "YouTube": "https://www.youtube.com/channel/UCQIVws5LyZdbji3utl3QeGA"
+  },
+  "bio": "Top 60 player",
+  "hardware": {
+    "keyboard": "Wooting 80HE"
+  },
+  "inputs": [
+    {
+      "device": "keyboard",
+      "label": "Wooting 80HE",
+      "keys": [
+        "Right"
+      ],
+      "switches": "Lekker L60 V2",
+      "pollingRate": "8000 Hz",
+      "rapidTrigger": {
+        "enabled": true,
+        "actuation": "0.3 mm",
+        "press": "0.15 mm",
+        "release": "0.25 mm"
+      }
+    }
+  ],
+  "gameSettings": {
+    "fps": 480,
+    "refreshRate": "240 Hz",
+    "clickBetweenFrames": true
+  },
+  "updated": "2026-12-23",
+  "image": "https://yt3.googleusercontent.com/Wo5fg-8FFb04TdTMdF6CHj-pdGwHciBY1QEVDGrxw5vSrjeCWwxpUnkCfHaAoHPfGHd1bGW8=s600-c-k-c0x00ffffff-no-rj"
+}

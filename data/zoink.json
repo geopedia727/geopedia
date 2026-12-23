@@ -1,0 +1,41 @@
+{
+  "name": "Zoink",
+  "country": "US",
+  "image": "https://yt3.googleusercontent.com/7dRaeXvPwbRaMj8m4FW3SSGofb2HqlLAv6PagjRNR8Xm8dGhrCqZQAQYRuwW_QFx3UMjTFjKqlQ=s600-c-k-c0x00ffffff-no-rj",
+  "links": {
+    "YouTube": "https://www.youtube.com/@Zoink/featured",
+    "Twitch": "https://www.twitch.tv",
+    "X": "https://x.com/gdzoink"
+  },
+  "bio": "Widely considered to be the best player in the game, and has won Best Player in the Geometry Dash Awards three separate times. He is the second player (after the GOAT nSwish) to have ever completed the entire Main List on Pointercrate.",
+  "hardware": {
+    "keyboard": "Wooting 80HE",
+    "mouse": "Glorious Model O",
+    "monitor": "Unknown, 360hz"
+  },
+  "inputs": [
+    {
+      "device": "keyboard",
+      "label": "Wooting 80HE",
+      "keys": [
+        "Up",
+        "W"
+      ],
+      "switches": "Unknown",
+      "pollingRate": "8000 Hz",
+      "rapidTrigger": {
+        "enabled": true,
+        "actuation": "0.4 mm",
+        "press": "0.15 mm",
+        "release": "0.25 mm",
+        "continuous": false
+      }
+    }
+  ],
+  "gameSettings": {
+    "fps": 720,
+    "refreshRate": "360 Hz",
+    "clickBetweenFrames": true
+  },
+  "updated": "2026-12-23"
+}

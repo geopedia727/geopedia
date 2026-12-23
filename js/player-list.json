@@ -1,0 +1,3 @@
+---
+---
+[{% assign separator = '' %}{% for file in site.static_files %}{% assign expected = '/data/' | append: file.name %}{% if file.path == expected and file.extname == '.json' and file.name != 'players.json' and file.name != 'index.json' %}{{ separator }}{{ file.basename | jsonify }}{% assign separator = ',' %}{% endif %}{% endfor %}]

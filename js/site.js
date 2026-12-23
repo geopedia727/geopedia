@@ -66,7 +66,7 @@ function playerFile(id) {
 }
 
 function playerUrl(player) {
-  return 'player.html?id=' + encodeURIComponent(player.id);
+  return '/' + encodeURIComponent(player.id);
 }
 
 function playerInputs(player) {
@@ -170,7 +170,7 @@ ${links.length ? `<div><div class="infobox-header wiki-backgroundcolor-light inf
 function tableOfContents(player) {
   const inputs = playerInputs(player);
   const item = (level, id, number, text, children = '') =>
-    `<li class="toclevel-${level}"><a href="${location.search}#${id}"><span class="tocnumber">${number}</span> <span class="toctext">${escapeHtml(text)}</span></a>${children}</li>`;
+    `<li class="toclevel-${level}"><a href="${escapeHtml(location.pathname)}#${id}"><span class="tocnumber">${number}</span> <span class="toctext">${escapeHtml(text)}</span></a>${children}</li>`;
   const inputNumber = player.hardware ? 2 : 1;
   const inputItems = inputs.map((input, i) => item(2, `Input_${i + 1}`, `${inputNumber}.${i + 1}`, inputTitle(input))).join('\n');
   return `<div id="toc" class="toc" role="navigation" aria-labelledby="mw-toc-heading">
@@ -210,19 +210,46 @@ function biography(player) {
   return [].concat(player.bio || []).map(text => `<p>${escapeHtml(text)}</p>`).join('\n');
 }
 
+function requestedPlayer() {
+  if (location.pathname === '/player.html' || location.pathname === '/player') {
+    return (new URLSearchParams(location.search).get('id') || '').toLowerCase();
+  }
+  try {
+    return decodeURIComponent(location.pathname).replace(/^\/|\/$/g, '').toLowerCase();
+  } catch (e) {
+    return '';
+  }
+}
+
+async function findPlayer(id) {
+  if (!id || id.includes('/')) return null;
+  const player = await loadPlayer(id);
+  if (player) return player;
+  const players = await loadPlayers();
+  return players.find(p => p.id.toLowerCase() === id || p.name.toLowerCase() === id);
+}
+
 async function renderPlayer() {
-  const id = new URLSearchParams(location.search).get('id') || '';
-  const player = id && await loadPlayer(id);
+  const id = requestedPlayer();
+  if (id === 'players') {
+    location.replace('/players');
+    return;
+  }
+  const player = await findPlayer(id);
   const output = document.querySelector('.mw-parser-output');
 
   if (!player) {
-    byId('firstHeading').textContent = id || 'Player not found';
-    output.innerHTML = '<div class="noarticletext"><p>There is currently no page for this player. See the <a href="players.html">player list</a>.</p></div>';
+    document.title = 'Page not found - geopedia';
+    byId('firstHeading').textContent = 'Page not found';
+    output.innerHTML = '<div class="noarticletext"><p>There is currently no page here. See the <a href="/players">player list</a>.</p></div>';
     return;
   }
 
+  if (location.pathname + location.search !== playerUrl(player)) {
+    history.replaceState(null, '', playerUrl(player) + location.hash);
+  }
   setupTabs(player);
-  document.title = `${player.name} - Geopedia Geometry Dash Wiki`;
+  document.title = `${player.name} - geopedia`;
   byId('firstHeading').innerHTML = `${flag(player.country)} ${escapeHtml(player.name)}`;
   output.innerHTML = [
     infobox(player),
@@ -268,23 +295,13 @@ async function renderMainPage() {
   const players = await loadPlayers();
   const recent = [...players].sort((a, b) => (b.updated || '').localeCompare(a.updated || ''));
   const listItem = (param, value, text, count) =>
-    `<li><a href="players.html?${param}=${encodeURIComponent(value)}">${text}</a> (${count})</li>`;
+    `<li><a href="/players?${param}=${encodeURIComponent(value)}">${text}</a> (${count})</li>`;
 
   byId('recentPlayers').innerHTML = playerTable(recent.slice(0, 10));
   byId('inputList').innerHTML = allDevices(players).map(device =>
     listItem('device', device, escapeHtml(deviceName(device)), players.filter(p => usesDevice(p, device)).length)).join('');
   byId('countryList').innerHTML = allCountries(players).map(code =>
     listItem('country', code, `${flag(code)} ${escapeHtml(countryName(code))}`, players.filter(p => p.country === code).length)).join('');
-}
-
-async function redirectToPlayer() {
-  const players = await loadPlayers();
-  let name = '';
-  try {
-    name = decodeURIComponent(location.pathname.split('/').filter(Boolean).pop() || '').toLowerCase();
-  } catch (e) {}
-  const player = players.find(p => p.id.toLowerCase() === name || p.name.toLowerCase() === name);
-  if (player) location.replace(playerUrl(player));
 }
 
 function setupSearch() {
@@ -341,7 +358,7 @@ function setupTabs(player) {
   if (!REPO) return;
   const tabs = byId('p-views');
   const file = playerFile(player.id);
-  tabs.innerHTML = `<li class="active"><a href="${escapeHtml(location.search)}">Page</a></li>
+  tabs.innerHTML = `<li class="active"><a href="${escapeHtml(location.pathname)}">Page</a></li>
 <li><a id="editTab" href="https://github.com/${REPO}/edit/main/${file}">Edit</a></li>
 <li><a href="https://github.com/${REPO}/commits/main/${file}">History</a></li>`;
   tabs.hidden = false;
@@ -375,14 +392,8 @@ async function loadPlayer(id) {
 
 async function listPlayers() {
   const response = await fetch(LIST_FILE, { cache: 'no-cache' });
-  const text = await response.text();
-  if (response.ok && !text.startsWith('---')) return JSON.parse(text);
-  const folder = await fetch('data/');
-  const page = new DOMParser().parseFromString(await folder.text(), 'text/html');
-  return [...page.querySelectorAll('a')]
-    .map(link => link.getAttribute('href'))
-    .filter(href => /^[^/]+\.json$/.test(href))
-    .map(href => decodeURIComponent(href.slice(0, -5)));
+  if (!response.ok) throw new Error(`Could not load ${LIST_FILE} (${response.status})`);
+  return response.json();
 }
 
 async function fetchPlayers() {
@@ -401,9 +412,13 @@ function loadPlayers() {
 const PAGES = {
   'page-Main_Page': renderMainPage,
   'page-Players': renderPlayerList,
-  'page-Player': renderPlayer,
-  'page-Missing': redirectToPlayer
+  'page-Player': renderPlayer
 };
+
+if (/\/(index|players)\.html$/.test(location.pathname)) {
+  const path = location.pathname.replace(/(index)?\.html$/, '');
+  history.replaceState(null, '', path + location.search + location.hash);
+}
 
 setupTheme();
 setupSearch();

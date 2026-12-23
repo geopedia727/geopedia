@@ -1,0 +1,30 @@
+{
+  "name": "sharkified",
+  "country": "US",
+  "links": {
+    "YouTube": "https://www.youtube.com/channel/UCENmzO-p_naUrObAQpqL24A",
+    "Twitch": "https://www.twitch.tv/sharkifiedgd",
+    "X": "https://x.com/sharkifiedgd"
+  },
+  "bio": "Top 10 player",
+  "hardware": {
+    "keyboard": "Everglide Su66 Max"
+  },
+  "inputs": [
+    {
+      "device": "keyboard",
+      "label": "Everglide Su66 Max",
+      "keys": [
+        "Right"
+      ],
+      "switches": "WS Flux Cullinan 35gf Magnetic Switches"
+    }
+  ],
+  "gameSettings": {
+    "fps": 480,
+    "refreshRate": "360 Hz",
+    "clickBetweenFrames": true
+  },
+  "image": "https://yt3.googleusercontent.com/6LnBTy5hJSurxicL3VgK0QOpCmWz05kixWtw0SoqzgSlnFVBBAeTQvDCghsKR0ARUyo6EBvACQ=s600-c-k-c0x00ffffff-no-rj",
+  "updated": "2026-12-23"
+}

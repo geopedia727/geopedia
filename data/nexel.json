@@ -1,0 +1,31 @@
+{
+  "name": "nexel",
+  "links": {
+    "YouTube": "https://www.youtube.com/channel/UCbGKeaq0bNBS0aN4QCumEAg",
+    "Twitch": "https://www.twitch.tv/rnexel",
+    "X": "https://x.com/luxurious_nexel"
+  },
+  "hardware": {
+    "keyboard": "Wooting UwU"
+  },
+  "inputs": [
+    {
+      "device": "keypad",
+      "label": "Wooting UwU",
+      "keyCount": 3,
+      "switches": "WS Flux Cullinan 35gf Magnetic Switches",
+      "pollingRate": "1000 Hz",
+      "rapidTrigger": {
+        "enabled": true,
+        "actuation": "0.3 mm"
+      }
+    }
+  ],
+  "gameSettings": {
+    "fps": 480,
+    "refreshRate": "165 Hz",
+    "clickBetweenFrames": true
+  },
+  "image": "https://yt3.googleusercontent.com/dUfuHO_aOBKMZht-WnTPCZyFb0V8dk99fyFt0w4ZieFoQjqpuKoX4iLP98DH0wLpG8ety0KSnw=s600-c-k-c0x00ffffff-no-rj",
+  "updated": "2026-12-23"
+}

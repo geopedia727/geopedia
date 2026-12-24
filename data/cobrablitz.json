@@ -22,7 +22,8 @@
       "switches": "Geon RAW HE",
       "pollingRate": "8000 Hz",
       "rapidTrigger": {
-        "enabled": false
+        "enabled": false,
+        "actuation": "1.6 mm"
       }
     }
   ],

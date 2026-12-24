@@ -15,7 +15,7 @@
     {
       "device": "keyboard",
       "label": "Wooting 80HE",
-      "switches": "Unknown",
+      "switches": "WS Flux Cullinan 35gf Magnetic Switches",
       "pollingRate": "8000 Hz",
       "rapidTrigger": {
         "enabled": true,

@@ -176,6 +176,21 @@ function getInputTitle(input) {
   return title;
 }
 
+function getInputName(player, input) {
+  if (input.label) {
+    return input.label;
+  }
+
+  const hardware = player.hardware || {};
+  if (input.device === 'keyboard' || input.device === 'keypad') {
+    return hardware.keyboard || '-';
+  }
+  if (input.device === 'mouse') {
+    return hardware.mouse || '-';
+  }
+  return '-';
+}
+
 function getRapidTriggerText(player) {
   const inputs = getInputs(player);
   let text = '-';
@@ -280,22 +295,25 @@ function makePlayerTable(players) {
   }
 
   let html = '<div class="table-wrapper"><table class="wiki-table player-table"><tbody>';
-  html += '<tr><th>Player</th><th>Input</th><th>Keys</th><th>Rapid Trigger</th></tr>';
+  html += '<tr><th>Player</th><th>Input Type</th><th>Input Name</th><th>Keys</th><th>Rapid Trigger</th></tr>';
 
   for (let i = 0; i < players.length; i++) {
     const player = players[i];
     const inputs = getInputs(player);
 
     const inputTypes = [];
+    const inputNames = [];
     const keys = [];
     for (let j = 0; j < inputs.length; j++) {
       inputTypes.push(cleanText(getInputTypeName(inputs[j].device)));
+      inputNames.push(cleanText(getInputName(player, inputs[j])));
       keys.push(getKeysHtml(inputs[j]) || '-');
     }
 
     html += '<tr>';
     html += '<td>' + getFlag(player.country) + ' <a href="' + getPlayerUrl(player) + '">' + cleanText(player.name) + '</a></td>';
     html += '<td>' + (inputTypes.join('<br>') || '-') + '</td>';
+    html += '<td>' + (inputNames.join('<br>') || '-') + '</td>';
     html += '<td>' + (keys.join('<br>') || '-') + '</td>';
     html += '<td>' + getRapidTriggerText(player) + '</td>';
     html += '</tr>';

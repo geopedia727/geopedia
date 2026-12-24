@@ -1,6 +1,7 @@
 {
   "name": "cudby",
   "country": "CA",
+  "image": "https://yt3.googleusercontent.com/Wo5fg-8FFb04TdTMdF6CHj-pdGwHciBY1QEVDGrxw5vSrjeCWwxpUnkCfHaAoHPfGHd1bGW8=s600-c-k-c0x00ffffff-no-rj",
   "links": {
     "YouTube": "https://www.youtube.com/channel/UCQIVws5LyZdbji3utl3QeGA"
   },
@@ -15,6 +16,7 @@
       "keys": [
         "Right"
       ],
+      "layout": "wooting80he",
       "switches": "Lekker L60 V2",
       "pollingRate": "8000 Hz",
       "rapidTrigger": {
@@ -30,6 +32,5 @@
     "refreshRate": "240 Hz",
     "clickBetweenFrames": true
   },
-  "updated": "2026-12-23",
-  "image": "https://yt3.googleusercontent.com/Wo5fg-8FFb04TdTMdF6CHj-pdGwHciBY1QEVDGrxw5vSrjeCWwxpUnkCfHaAoHPfGHd1bGW8=s600-c-k-c0x00ffffff-no-rj"
+  "updated": "2026-12-23"
 }

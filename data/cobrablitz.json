@@ -1,6 +1,7 @@
 {
   "name": "cobrablitz",
   "country": "JP",
+  "image": "https://yt3.googleusercontent.com/S28NNs6fGY15r0rUor41dyxHfd_k-eQJ3WGfyGGBJR8zPtJ3Z0IIQx7WBV_Rq4KWt48xOuL3=s600-c-k-c0x00ffffff-no-rj",
   "links": {
     "YouTube": "https://www.youtube.com/channel/UCvbzuqoA6pbCnv6cuD3W9mQ",
     "Twitch": "https://www.twitch.tv/cobrablitzz",
@@ -17,6 +18,7 @@
       "keys": [
         "Up"
       ],
+      "layout": "wooting80he",
       "switches": "Geon RAW HE",
       "pollingRate": "8000 Hz",
       "rapidTrigger": {
@@ -28,6 +30,5 @@
     "refreshRate": "240 Hz",
     "clickBetweenFrames": true
   },
-  "image": "https://yt3.googleusercontent.com/S28NNs6fGY15r0rUor41dyxHfd_k-eQJ3WGfyGGBJR8zPtJ3Z0IIQx7WBV_Rq4KWt48xOuL3=s600-c-k-c0x00ffffff-no-rj",
   "updated": "2026-12-23"
 }

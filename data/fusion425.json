@@ -1,6 +1,7 @@
 {
   "name": "fusion425",
   "country": "US",
+  "image": "https://yt3.googleusercontent.com/Grbd0W8nr_fEoq40iS5FusiybFbpy6XV6ZrADmIURt_xz-sJAVp3e1S4gKP9oE76Zdb87pYu=s600-c-k-c0x00ffffff-no-rj",
   "links": {
     "YouTube": "https://www.youtube.com/@fusion425/featured",
     "Twitch": "https://www.twitch.tv/fusion425",
@@ -19,6 +20,7 @@
         "Up",
         "W"
       ],
+      "layout": "68",
       "switches": "Outemu Magnetic Amber Switches",
       "pollingRate": "8000 Hz",
       "rapidTrigger": {
@@ -31,6 +33,5 @@
     "refreshRate": "165 Hz",
     "clickBetweenFrames": true
   },
-  "image": "https://yt3.googleusercontent.com/Grbd0W8nr_fEoq40iS5FusiybFbpy6XV6ZrADmIURt_xz-sJAVp3e1S4gKP9oE76Zdb87pYu=s600-c-k-c0x00ffffff-no-rj",
   "updated": "2026-12-23"
 }

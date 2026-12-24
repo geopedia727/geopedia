@@ -1,6 +1,7 @@
 {
   "name": "Diamond",
   "country": "AL",
+  "image": "https://yt3.googleusercontent.com/hUG8WOfq0jeubrZnQE9o1Wx_6lAR9DeBtlbd5aBO4PtGHtmMNTVGh_u5eFHq1wd6h7yXbjIozQ=s600-c-k-c0x00ffffff-no-rj",
   "links": {
     "YouTube": "https://www.youtube.com/@DiamondGD",
     "Twitch": "https://www.twitch.tv/diamondgmd",
@@ -14,8 +15,6 @@
     {
       "device": "keyboard",
       "label": "Wooting 80HE",
-      "keys": [
-      ],
       "switches": "Unknown",
       "pollingRate": "8000 Hz",
       "rapidTrigger": {
@@ -31,6 +30,5 @@
     "fps": 960,
     "clickBetweenFrames": true
   },
-  "image": "https://yt3.googleusercontent.com/hUG8WOfq0jeubrZnQE9o1Wx_6lAR9DeBtlbd5aBO4PtGHtmMNTVGh_u5eFHq1wd6h7yXbjIozQ=s600-c-k-c0x00ffffff-no-rj",
   "updated": "2026-12-23"
 }

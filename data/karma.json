@@ -1,6 +1,7 @@
 {
   "name": "Karma",
   "country": "PT",
+  "image": "https://yt3.googleusercontent.com/CjQALfiT2M75K53W9M7msrUoVzaSxdr3nqOPCWNWHDzKJqMcG3oWWGyp072ebfFfYitTATLMzw=s600-c-k-c0x00ffffff-no-rj",
   "links": {
     "YouTube": "https://www.youtube.com/channel/UC1eLTp7cYzLiXs0RcosMeMg",
     "Twitch": "https://www.twitch.tv/karmakaze12",
@@ -19,6 +20,7 @@
         "Right",
         "Space"
       ],
+      "layout": "tkl",
       "switches": "Stock",
       "pollingRate": "8000 Hz",
       "rapidTrigger": {
@@ -31,6 +33,5 @@
     "refreshRate": "180 Hz",
     "clickBetweenFrames": true
   },
-  "updated": "2026-12-23",
-  "image": "https://yt3.googleusercontent.com/CjQALfiT2M75K53W9M7msrUoVzaSxdr3nqOPCWNWHDzKJqMcG3oWWGyp072ebfFfYitTATLMzw=s600-c-k-c0x00ffffff-no-rj"
+  "updated": "2026-12-23"
 }

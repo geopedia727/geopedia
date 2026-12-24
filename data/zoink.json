@@ -20,7 +20,8 @@
         "Up",
         "W"
       ],
-      "switches": "Lekker L60 V2",
+      "layout": "wooting80he",
+      "switches": "Unknown",
       "pollingRate": "8000 Hz",
       "rapidTrigger": {
         "enabled": true,

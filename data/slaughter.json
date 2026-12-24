@@ -1,6 +1,7 @@
 {
   "name": "Slaughter",
   "country": "CA",
+  "image": "https://yt3.googleusercontent.com/58S_YMJbK-ch8lM1i8LeGJBJj0BMtQT7lSgfos0jifXDfU0RbbpEiDZpWyYK9Jyzw-6io_3PGQ=s600-c-k-c0x00ffffff-no-rj",
   "links": {
     "YouTube": "https://www.youtube.com/channel/UCYfLaZR1BUuE2mAAVDrXi8g",
     "Twitch": "https://www.twitch.tv/slaughtergd",
@@ -9,7 +10,6 @@
   "bio": "Top 15 player, currently the best Canadian player",
   "hardware": {
     "keyboard": "Everglide Su66 Max",
-    "mouse": "Logitech G PRO X Superlight 2",
     "monitor": "Samsung Odyssey G4"
   },
   "inputs": [
@@ -20,6 +20,7 @@
         "Right",
         "W"
       ],
+      "layout": "68",
       "switches": "Everglide YuHeng Magnetic Switches",
       "pollingRate": "8000 Hz",
       "rapidTrigger": {
@@ -35,6 +36,5 @@
     "refreshRate": "240 Hz",
     "clickBetweenFrames": true
   },
-  "image": "https://yt3.googleusercontent.com/58S_YMJbK-ch8lM1i8LeGJBJj0BMtQT7lSgfos0jifXDfU0RbbpEiDZpWyYK9Jyzw-6io_3PGQ=s600-c-k-c0x00ffffff-no-rj",
   "updated": "2026-12-23"
 }

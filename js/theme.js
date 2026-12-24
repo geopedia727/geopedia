@@ -7,11 +7,7 @@ try {
 }
 
 if (!theme) {
-  if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
-    theme = 'dark';
-  } else {
-    theme = 'light';
-  }
+  theme = 'dark';
 }
 
 if (theme === 'dark') {

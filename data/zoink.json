@@ -21,7 +21,7 @@
         "W"
       ],
       "layout": "wooting80he",
-      "switches": "Unknown",
+      "switches": "GATERON Magnetic Jade Ultra HE",
       "pollingRate": "8000 Hz",
       "rapidTrigger": {
         "enabled": true,

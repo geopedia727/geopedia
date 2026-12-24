@@ -1,0 +1,38 @@
+{
+  "name": "osb",
+  "country": "US",
+  "image": "https://yt3.googleusercontent.com/kfcnpYXdOZ5yMlKfFezayy7sqr6MVgG6ArHEvjEtXt0hlqU5AruO4BbkF-KdaJiFZeIh2RAbQvA=s600-c-k-c0x00ffffff-no-rj",
+  "links": {
+    "YouTube": "https://www.youtube.com/@osb797"
+  },
+  "bio": "Top 250 player",
+  "hardware": {
+    "keyboard": "Wooting 80HE",
+    "monitor": "Samsung 27\" Odyssey CRG5"
+  },
+  "inputs": [
+    {
+      "device": "keyboard",
+      "label": "Wooting 80HE",
+      "keys": [
+        "Right",
+        "C"
+      ],
+      "layout": "wooting80he",
+      "switches": "WS Flux Standard HE (Clacky)",
+      "pollingRate": "8000 Hz",
+      "rapidTrigger": {
+        "enabled": true,
+        "actuation": "0.2 mm",
+        "press": "0.2 mm",
+        "release": "0.2 mm"
+      }
+    }
+  ],
+  "gameSettings": {
+    "fps": 240,
+    "refreshRate": "240 Hz",
+    "clickBetweenFrames": true
+  },
+  "updated": "2026-12-24"
+}

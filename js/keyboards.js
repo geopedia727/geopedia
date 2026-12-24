@@ -1,3 +1,5 @@
+// I usually do not comment my code but this is the most miserable thing ever and i think im not gonna add special layouts for keyboards again like i did for the wooting it takes SO MUCH TIME
+
 const keyboardLayouts = {
   'full': {
     name: 'Full size',

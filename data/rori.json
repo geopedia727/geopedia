@@ -24,7 +24,8 @@
       "rapidTrigger": {
         "enabled": true,
         "actuation": "0.1 mm",
-        "press": "0.1 mm"
+        "press": "0.1 mm",
+        "release": "0.1 mm"
       }
     }
   ],

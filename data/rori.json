@@ -1,0 +1,38 @@
+{
+  "name": "rori",
+  "country": "US",
+  "links": {
+    "YouTube": "https://www.youtube.com/@rorigd/featured",
+    "Twitch": "https://www.twitch.tv/rori",
+    "X": "https://x.com/rori_gd"
+  },
+  "bio": "Former top player, known for verifying Renevant. Nominated for Best Player in 2020",
+  "hardware": {
+    "keyboard": "Wooting 80HE",
+    "monitor": "ASUS ROG Swift OLED PG27AQWP-W"
+  },
+  "inputs": [
+    {
+      "device": "keyboard",
+      "label": "Wooting 80HE",
+      "keys": [
+        "Right"
+      ],
+      "layout": "wooting80he",
+      "switches": "Enzbro/BKswitches Modified 1.5mm Gateron Milky Yellow HE Switches",
+      "pollingRate": "8000 Hz",
+      "rapidTrigger": {
+        "enabled": true,
+        "actuation": "0.1 mm",
+        "press": "0.1 mm"
+      }
+    }
+  ],
+  "gameSettings": {
+    "fps": 960,
+    "refreshRate": "540 Hz",
+    "clickBetweenFrames": true
+  },
+  "image": "https://yt3.googleusercontent.com/ytc/AIdro_m3xBOYWg0gMVCTcqJioe55kwUFHuv3DcufzpkNlkhboZU=s600-c-k-c0x00ffffff-no-rj",
+  "updated": "2026-12-23"
+}

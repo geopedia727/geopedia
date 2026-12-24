@@ -497,7 +497,7 @@ function makeInput(input, number) {
   html += makeRow('Polling rate', input.pollingRate);
   html += makeRow('DPI', input.dpi);
   html += makeRow('Debounce time', input.debounce);
-  html += makeOtherRows(input, ['device', 'label', 'keys', 'buttons', 'keyCount', 'switches', 'pollingRate', 'dpi', 'debounce', 'rapidTrigger', 'notes']);
+  html += makeOtherRows(input, ['device', 'label', 'layout', 'keys', 'buttons', 'keyCount', 'switches', 'pollingRate', 'dpi', 'debounce', 'rapidTrigger', 'notes']);
   html += '</tbody></table>';
 
   html += makeRapidTriggerTable(input.rapidTrigger);

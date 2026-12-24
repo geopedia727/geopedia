@@ -1,45 +1,5 @@
 const keySize = 40;
 
-const keyboardRows = [
-  [
-    { name: 'Esc' }, { gap: 1 }, { name: 'F1' }, { name: 'F2' }, { name: 'F3' },
-    { name: 'F4' }, { gap: 0.5 }, { name: 'F5' }, { name: 'F6' }, { name: 'F7' },
-    { name: 'F8' }, { gap: 0.5 }, { name: 'F9' }, { name: 'F10' }, { name: 'F11' },
-    { name: 'F12' }, { gap: 0.25 }, { name: 'PrtSc' }, { name: 'ScrLk' }, { name: 'Pause' }
-  ],
-  [
-    { name: '`' }, { name: '1' }, { name: '2' }, { name: '3' }, { name: '4' },
-    { name: '5' }, { name: '6' }, { name: '7' }, { name: '8' }, { name: '9' },
-    { name: '0' }, { name: '-' }, { name: '=' }, { name: 'Backspace', width: 2 }, { gap: 0.25 },
-    { name: 'Insert' }, { name: 'Home' }, { name: 'PgUp' }, { gap: 0.25 }, { name: 'Num Lock' },
-    { name: 'Num /' }, { name: 'Num *' }, { name: 'Num -' }
-  ],
-  [
-    { name: 'Tab', width: 1.5 }, { name: 'Q' }, { name: 'W' }, { name: 'E' }, { name: 'R' },
-    { name: 'T' }, { name: 'Y' }, { name: 'U' }, { name: 'I' }, { name: 'O' },
-    { name: 'P' }, { name: '[' }, { name: ']' }, { name: '\\', width: 1.5 }, { gap: 0.25 },
-    { name: 'Delete' }, { name: 'End' }, { name: 'PgDn' }, { gap: 0.25 }, { name: 'Num 7' },
-    { name: 'Num 8' }, { name: 'Num 9' }, { name: 'Num +', height: 2 }
-  ],
-  [
-    { name: 'Caps', width: 1.75 }, { name: 'A' }, { name: 'S' }, { name: 'D' }, { name: 'F' },
-    { name: 'G' }, { name: 'H' }, { name: 'J' }, { name: 'K' }, { name: 'L' },
-    { name: ';' }, { name: "'" }, { name: 'Enter', width: 2.25 }, { gap: 3.5 }, { name: 'Num 4' },
-    { name: 'Num 5' }, { name: 'Num 6' }
-  ],
-  [
-    { name: 'Shift', width: 2.25 }, { name: 'Z' }, { name: 'X' }, { name: 'C' }, { name: 'V' },
-    { name: 'B' }, { name: 'N' }, { name: 'M' }, { name: ',' }, { name: '.' },
-    { name: '/' }, { name: 'Right Shift', width: 2.75 }, { gap: 1.25 }, { name: 'Up' }, { gap: 1.25 },
-    { name: 'Num 1' }, { name: 'Num 2' }, { name: 'Num 3' }, { name: 'Num Enter', height: 2 }
-  ],
-  [
-    { name: 'Ctrl', width: 1.25 }, { name: 'Win', width: 1.25 }, { name: 'Alt', width: 1.25 }, { name: 'Space', width: 6.25 }, { name: 'Right Alt', width: 1.25 },
-    { name: 'Right Win', width: 1.25 }, { name: 'Menu', width: 1.25 }, { name: 'Right Ctrl', width: 1.25 }, { gap: 0.25 }, { name: 'Left' },
-    { name: 'Down' }, { name: 'Right' }, { gap: 0.25 }, { name: 'Num 0', width: 2 }, { name: 'Num .' }
-  ]
-];
-
 const shortKeyNames = {
   'Up': '↑',
   'Down': '↓',
@@ -124,19 +84,32 @@ function drawKey(x, y, width, height, text, isPressed) {
   return html;
 }
 
-function drawKeyboard(keys) {
+function drawKeyboard(keys, layoutName) {
   const pressedKeys = [];
   for (let i = 0; i < keys.length; i++) {
     pressedKeys.push(fixKeyName(keys[i]));
   }
 
-  let html = '<svg class="input-picture keyboard-picture" viewBox="-8 -8 916 266" role="img" aria-label="Keyboard">';
+  let layout = keyboardLayouts.full;
+  if (keyboardLayouts[layoutName]) {
+    layout = keyboardLayouts[layoutName];
+  }
 
-  for (let i = 0; i < keyboardRows.length; i++) {
-    const row = keyboardRows[i];
+  const width = layout.width * keySize + 16;
+  let height = layout.rows.length * keySize + 16;
+  if (layout.gapAfterFirstRow) {
+    height = height + 10;
+  }
+
+  const fullWidth = keyboardLayouts.full.width * keySize + 16;
+  const percent = width / fullWidth * 100;
+  let html = '<svg class="input-picture keyboard-picture" style="width:' + percent + '%" viewBox="-8 -8 ' + width + ' ' + height + '" role="img" aria-label="' + layout.name + ' keyboard">';
+
+  for (let i = 0; i < layout.rows.length; i++) {
+    const row = layout.rows[i];
     let x = 0;
     let y = i * keySize;
-    if (i > 0) {
+    if (layout.gapAfterFirstRow && i > 0) {
       y = y + 10;
     }
 
@@ -147,18 +120,18 @@ function drawKeyboard(keys) {
         continue;
       }
 
-      let width = keySize;
-      let height = keySize;
+      let keyWidth = keySize;
+      let keyHeight = keySize;
       if (key.width) {
-        width = key.width * keySize;
+        keyWidth = key.width * keySize;
       }
       if (key.height) {
-        height = key.height * keySize;
+        keyHeight = key.height * keySize;
       }
 
       const isPressed = pressedKeys.includes(key.name.toLowerCase());
-      html += drawKey(x, y, width, height, getKeyText(key.name), isPressed);
-      x = x + width;
+      html += drawKey(x, y, keyWidth, keyHeight, getKeyText(key.name), isPressed);
+      x = x + keyWidth;
     }
   }
 
@@ -223,7 +196,7 @@ function drawInput(input) {
     return '';
   }
   if (input.device === 'keyboard') {
-    return drawKeyboard(keys);
+    return drawKeyboard(keys, input.layout);
   }
   if (input.device === 'keypad') {
     return drawKeypad(keys, input.keyCount);

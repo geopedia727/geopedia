@@ -447,10 +447,6 @@ kbd {
   background: var(--background);
 }
 
-.keyboard-picture {
-  width: 100%;
-}
-
 .key {
   fill: var(--key-color);
   stroke: var(--border-color);
@@ -492,6 +488,10 @@ footer ul {
 }
 
 @media (max-width: 800px) {
+  .keyboard-picture {
+    width: 100% !important;
+  }
+
   .navbar .container {
     flex-wrap: wrap;
     padding-bottom: 8px;

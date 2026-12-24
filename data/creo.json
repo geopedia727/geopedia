@@ -1,0 +1,39 @@
+{
+  "name": "creo",
+  "country": "US",
+  "links": {
+    "YouTube": "https://www.youtube.com/@zCreo",
+    "Twitch": "https://www.twitch.tv/zcreo_",
+    "X": "https://x.com/zCreo__",
+    "TikTok": "https://www.tiktok.com/@zcreo_"
+  },
+  "bio": "Test profile. Ignore this low tier bum player",
+  "hardware": {
+    "keyboard": "Wooting 80HE+",
+    "mouse": "Razer Basilisk V3 Pro",
+    "monitor": "ASUS ROG Strix XG27AQDMGR Gen2"
+  },
+  "inputs": [
+    {
+      "device": "keyboard",
+      "label": "Wooting 80HE+",
+      "layout": "wooting80he",
+      "switches": "Lekker Tikken Medium",
+      "pollingRate": "8000 Hz",
+      "rapidTrigger": {
+        "enabled": true,
+        "actuation": "0.1 mm",
+        "press": "0.15 mm",
+        "release": "0.75 mm"
+      },
+      "notes": "Test"
+    }
+  ],
+  "gameSettings": {
+    "fps": 720,
+    "refreshRate": "240 Hz",
+    "clickBetweenFrames": true
+  },
+  "image": "https://yt3.googleusercontent.com/fTOoM9zTprM285vouSECqcKAySnYYE8FRXqSS4EuCSe8VN0soYM-Cj0DyJuaUmCHcg5l29pH=s600-c-k-c0x00ffffff-no-rj",
+  "updated": "2026-12-03"
+}

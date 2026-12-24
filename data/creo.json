@@ -1,6 +1,7 @@
 {
   "name": "creo",
   "country": "US",
+  "image": "https://yt3.googleusercontent.com/fTOoM9zTprM285vouSECqcKAySnYYE8FRXqSS4EuCSe8VN0soYM-Cj0DyJuaUmCHcg5l29pH=s600-c-k-c0x00ffffff-no-rj",
   "links": {
     "YouTube": "https://www.youtube.com/@zCreo",
     "Twitch": "https://www.twitch.tv/zcreo_",
@@ -17,6 +18,11 @@
     {
       "device": "keyboard",
       "label": "Wooting 80HE+",
+      "keys": [
+        "Up",
+        "V",
+        "C"
+      ],
       "layout": "wooting80he",
       "switches": "Lekker Tikken Medium",
       "pollingRate": "8000 Hz",
@@ -34,6 +40,5 @@
     "refreshRate": "240 Hz",
     "clickBetweenFrames": true
   },
-  "image": "https://yt3.googleusercontent.com/fTOoM9zTprM285vouSECqcKAySnYYE8FRXqSS4EuCSe8VN0soYM-Cj0DyJuaUmCHcg5l29pH=s600-c-k-c0x00ffffff-no-rj",
   "updated": "2026-12-03"
 }

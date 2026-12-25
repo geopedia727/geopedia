@@ -14,8 +14,7 @@
       "device": "keyboard",
       "label": "Wooting 80HE",
       "keys": [
-        "Up",
-        "W"
+        "Up"
       ],
       "layout": "wooting80he",
       "switches": "Enzbro/BKswitches Modified 1.5mm Gateron Milky Yellow HE Switches",

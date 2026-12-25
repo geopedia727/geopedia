@@ -397,6 +397,17 @@ h3 {
   width: 55%;
 }
 
+.hardware-table {
+  width: max-content;
+  min-width: 320px;
+}
+
+.hardware-table th {
+  width: auto;
+  padding-right: 30px;
+  white-space: nowrap;
+}
+
 .settings-table th[colspan] {
   text-align: center;
 }
@@ -497,6 +508,14 @@ footer ul {
 }
 
 @media (max-width: 800px) {
+  .hardware-table {
+    min-width: 0;
+  }
+
+  .hardware-table th {
+    padding-right: 10px;
+  }
+
   .keyboard-picture {
     width: 100% !important;
   }

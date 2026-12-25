@@ -304,6 +304,15 @@
   margin-right: calc(20px + var(--infobox-width));
 }
 
+.pointercrate .hardware-table {
+  width: max-content;
+  min-width: 400px;
+}
+
+.pointercrate .hardware-table th {
+  padding-right: 40px;
+}
+
 @media (min-width: 1440px) {
   .pointercrate .container {
     max-width: min(1500px, 73vw);
@@ -336,6 +345,14 @@
 }
 
 @media (max-width: 800px) {
+  .pointercrate .hardware-table {
+    min-width: 0;
+  }
+
+  .pointercrate .hardware-table th {
+    padding-right: 12px;
+  }
+
   .pointercrate body {
     padding-top: 0;
     font-size: 15px;

@@ -642,7 +642,7 @@ async function showPlayerPage() {
   const player = await findPlayer(id);
 
   if (!player) {
-    document.title = 'Page not found - geopedia';
+    document.title = 'Page not found - gdconfigs';
     pageTitle.textContent = 'Page not found';
     pageContent.innerHTML = '<p>There is currently no page here. See the <a href="/players">player list</a>.</p>';
     return;
@@ -654,7 +654,7 @@ async function showPlayerPage() {
   }
 
   setupTabs(player);
-  document.title = player.name + ' - geopedia';
+  document.title = player.name + ' - gdconfigs';
   pageTitle.innerHTML = getFlag(player.country) + ' ' + cleanText(player.name);
 
   let html = makeInfobox(player);

@@ -1,3 +1,4 @@
+const formLink = 'https://docs.google.com/forms/d/e/1FAIpQLScn9pmKKZqStMqLs6jGzGAdemFOcN930sn7xBlZuqb-2Fpc9w/viewform';
 const githubRepo = '';
 const defaultPicture = 'img/players/placeholder.svg';
 
@@ -20,6 +21,16 @@ function showError(message) {
   document.getElementById('pageContent').prepend(errorBox);
 }
 
+
+function setupFormLinks() {
+  if (!formLink) {
+    return;
+  }
+  const links = document.querySelectorAll('.form-link');
+  for (let i = 0; i < links.length; i++) {
+    links[i].href = formLink;
+  }
+}
 
 async function loadPlayer(id) {
   const file = 'data/' + encodeURIComponent(id) + '.json';
@@ -417,6 +428,7 @@ function makeInfobox(player) {
     html += '<div><div class="infobox-title blue-title small-title">Links</div></div>';
     html += '<div><div class="infobox-links">' + links.trim() + '</div></div>';
   }
+  html += '<div><a class="form-link fix-button" target="_blank" rel="noopener">Suggest a fix</a></div>';
   html += '</div></div>';
   return html;
 }
@@ -664,6 +676,7 @@ async function showPlayerPage() {
   html += makeInputSettings(player);
   html += makeGameSettings(player);
   pageContent.innerHTML = html;
+  setupFormLinks();
 
   const playerPicture = document.getElementById('playerPicture');
   playerPicture.addEventListener('error', function () {
@@ -900,6 +913,7 @@ async function startPage() {
   setupThemeButton();
   setupStyleButton();
   setupSearch();
+  setupFormLinks();
 
   try {
     if (document.body.id === 'home') {

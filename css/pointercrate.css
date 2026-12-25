@@ -233,6 +233,14 @@
   padding: 10px;
 }
 
+.pointercrate .fix-button {
+  padding: 10px;
+}
+
+.pointercrate .fix-button:hover {
+  background: var(--blue-hover);
+}
+
 .pointercrate .infobox-image img {
   max-height: 400px;
 }

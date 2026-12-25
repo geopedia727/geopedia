@@ -507,8 +507,8 @@ footer ul {
   }
 
   .search-bar {
-    order: 1;
-    width: 100%;
+    order: 2;
+    flex: 1;
   }
 
   .search-bar .text-box {
@@ -520,7 +520,13 @@ footer ul {
   }
 
   .theme-button {
-    margin-left: auto;
+    order: 3;
+  }
+
+  .navbar .container::after {
+    order: 1;
+    width: 100%;
+    content: "";
   }
 
   .content {

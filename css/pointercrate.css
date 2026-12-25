@@ -1,0 +1,380 @@
+@font-face {
+  font-family: "Montserrat";
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("https://cdn.jsdelivr.net/npm/@fontsource-variable/montserrat@5.3.1/files/montserrat-latin-wght-normal.woff2") format("woff2");
+}
+
+.pointercrate {
+  --background: #fff;
+  --box-color: #fff;
+  --text-color: #444446;
+  --gray-text: #6b6b70;
+  --border-color: #d3d3d3;
+  --title-color: #f1f4f7;
+  --link-color: #0874b3;
+  --navbar-color: #fff;
+  --blue: #0881c6;
+  --blue-hover: #076696;
+  --green: #eeffe4;
+  --red: #fdd;
+  --key-color: #fff;
+  --key-area: #f1f4f7;
+  --infobox-width: 320px;
+  color-scheme: light;
+}
+
+.pointercrate.dark-mode {
+  --background: #121720;
+  --box-color: #252d3c;
+  --text-color: #e2dfd8;
+  --gray-text: #a5a7ad;
+  --border-color: #434b5c;
+  --title-color: #2f394b;
+  --link-color: #5cbcf0;
+  --navbar-color: #252d3c;
+  --blue: #0881c6;
+  --blue-hover: #076696;
+  --green: #1f4329;
+  --red: #522a2d;
+  --key-color: #323c50;
+  --key-area: #1b212d;
+  color-scheme: dark;
+}
+
+.pointercrate body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  padding-top: 72px;
+  font: 17px/1.6 "Montserrat", Arial, sans-serif;
+}
+
+.pointercrate body::before {
+  position: fixed;
+  z-index: -1;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-image: url("../img/squares3.png");
+  background-repeat: repeat-y;
+  background-size: cover;
+  content: "";
+  pointer-events: none;
+}
+
+.pointercrate .container {
+  width: 100%;
+  max-width: 1400px;
+}
+
+.pointercrate .navbar {
+  position: fixed;
+  z-index: 20;
+  top: 0;
+  right: 0;
+  left: 0;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.25);
+  opacity: 0.97;
+}
+
+.pointercrate .navbar .container {
+  min-height: 72px;
+}
+
+.pointercrate .navbar a {
+  color: var(--text-color);
+  font-weight: 600;
+}
+
+.pointercrate .logo {
+  font-size: 28px;
+}
+
+.pointercrate .nav-links a {
+  padding: 22px 18px 20px;
+  border-bottom: 3px solid transparent;
+}
+
+.pointercrate .nav-links .active a,
+.pointercrate .nav-links a:hover {
+  background: none;
+  border-bottom-color: var(--blue);
+}
+
+.pointercrate .theme-button {
+  height: 40px;
+  padding: 4px 18px;
+  border: 0;
+  background: var(--blue);
+  font-weight: 600;
+}
+
+.pointercrate .theme-button:hover {
+  background: var(--blue-hover);
+}
+
+.pointercrate .main {
+  padding: 30px 0;
+}
+
+.pointercrate .content {
+  padding: 28px;
+  border: 1px dashed var(--border-color);
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.25);
+}
+
+.pointercrate .page-title {
+  font-size: 38px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.pointercrate h2 {
+  margin-top: 34px;
+  font-size: 27px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.pointercrate h3 {
+  margin: 22px 0 14px;
+  font-size: 20px;
+  text-align: center;
+}
+
+.pointercrate .panel {
+  border: 1px dashed var(--border-color);
+  background: var(--box-color);
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.25);
+}
+
+.pointercrate .panel-title {
+  background: none;
+  padding: 20px 16px 0;
+  font-size: 23px;
+  text-align: center;
+}
+
+.pointercrate .infobox-wrapper {
+  margin: 0;
+  float: none;
+  position: absolute;
+  top: -1px;
+  right: calc(-21px - var(--infobox-width));
+  width: var(--infobox-width);
+}
+
+.pointercrate .infobox {
+  font-size: 16px;
+  border: 1px dashed var(--border-color);
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.25);
+}
+
+.pointercrate .blue-title,
+.pointercrate .wiki-table .blue-title {
+  background: var(--blue);
+}
+
+.pointercrate .toc {
+  display: block;
+  width: fit-content;
+  margin: 16px auto;
+  background: var(--key-area);
+}
+
+.pointercrate .toc h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.pointercrate .bio,
+.pointercrate .notes {
+  margin: 0 0 16px;
+  text-align: center;
+}
+
+.pointercrate .notes {
+  margin-top: 18px;
+}
+
+.pointercrate .welcome {
+  padding: 20px 24px;
+  border: 1px dashed var(--border-color);
+  background: var(--box-color);
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.25);
+  text-align: center;
+}
+
+.pointercrate .text-box {
+  height: 40px;
+  padding: 4px 12px;
+}
+
+.pointercrate .panel-body {
+  padding: 16px;
+}
+
+.pointercrate .infobox-title {
+  padding: 8px;
+  font-size: 20px;
+}
+
+.pointercrate .small-title {
+  font-size: 17px;
+}
+
+.pointercrate .infobox-cell {
+  padding: 5px 10px;
+}
+
+.pointercrate .infobox-links {
+  padding: 10px;
+}
+
+.pointercrate .infobox-image img {
+  max-height: 400px;
+}
+
+.pointercrate .wiki-table th,
+.pointercrate .wiki-table td {
+  padding: 8px 12px;
+}
+
+.pointercrate .flag img {
+  width: 24px;
+  height: 18px;
+}
+
+.pointercrate .page-title .flag img {
+  width: 36px;
+  height: 27px;
+}
+
+.pointercrate kbd {
+  padding: 2px 8px;
+  font-size: 15px;
+}
+
+.pointercrate .settings-table {
+  width: 400px;
+  margin: 0 auto;
+}
+
+.pointercrate .input-section {
+  justify-content: center;
+}
+
+.pointercrate .keyboard-section,
+.pointercrate .keypad-section {
+  align-items: center;
+}
+
+.pointercrate .input-tables {
+  justify-content: center;
+}
+
+.pointercrate .input-picture {
+  background: var(--key-area);
+}
+
+.pointercrate footer {
+  margin-top: auto;
+  background: #171921;
+  color: #ddd;
+  font-size: 14px;
+  text-align: center;
+}
+
+.pointercrate #home .content {
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.pointercrate #home .page-title {
+  display: none;
+}
+
+.pointercrate #playerPage .content:has(.infobox-wrapper) {
+  position: relative;
+  min-height: 740px;
+  margin-right: calc(20px + var(--infobox-width));
+}
+
+@media (min-width: 1440px) {
+  .pointercrate .container {
+    max-width: min(1500px, 73vw);
+  }
+}
+
+@media (min-width: 1800px) {
+  .pointercrate {
+    --infobox-width: 380px;
+  }
+}
+
+@media (max-width: 1439px) {
+  .pointercrate body::before {
+    display: none;
+  }
+}
+
+@media (max-width: 1000px) {
+  .pointercrate #playerPage .content:has(.infobox-wrapper) {
+    min-height: 0;
+    margin-right: 0;
+  }
+
+  .pointercrate .infobox-wrapper {
+    position: static;
+    max-width: 100%;
+    margin: 0 auto 16px;
+  }
+}
+
+@media (max-width: 800px) {
+  .pointercrate body {
+    padding-top: 0;
+    font-size: 15px;
+  }
+
+  .pointercrate .navbar {
+    position: static;
+  }
+
+  .pointercrate .navbar .container {
+    min-height: 60px;
+  }
+
+  .pointercrate .logo {
+    font-size: 21px;
+  }
+
+  .pointercrate .nav-links a {
+    padding: 14px 8px 11px;
+  }
+
+  .pointercrate .theme-button {
+    padding: 4px 10px;
+  }
+
+  .pointercrate .content {
+    padding: 16px 14px 20px;
+  }
+
+  .pointercrate .page-title {
+    font-size: 30px;
+  }
+
+  .pointercrate h2 {
+    font-size: 23px;
+  }
+
+  .pointercrate .infobox-wrapper,
+  .pointercrate .settings-table {
+    width: 100%;
+  }
+}

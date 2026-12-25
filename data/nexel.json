@@ -24,7 +24,9 @@
       "pollingRate": "1000 Hz",
       "rapidTrigger": {
         "enabled": true,
-        "actuation": "0.3 mm"
+        "actuation": "0.35 mm",
+        "press": "0.3 mm",
+        "release": "0.3 mm"
       }
     }
   ],

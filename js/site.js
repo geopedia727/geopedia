@@ -243,9 +243,6 @@ function matchesPlayerName(player, search) {
   if (player.id.toLowerCase().includes(search)) {
     return true;
   }
-  if (player.realName && player.realName.toLowerCase().includes(search)) {
-    return true;
-  }
   return false;
 }
 
@@ -367,6 +364,19 @@ function makeInfoboxRow(title, value) {
   return '<div><div class="infobox-cell infobox-label">' + title + ':</div><div class="infobox-cell">' + value + '</div></div>';
 }
 
+function getPointercrateHtml(player) {
+  const name = cleanText(player.pointercrateName || player.name);
+  const link = player.pointercrateLink || '';
+
+  if (link.toLowerCase().startsWith('https://')) {
+    return '<a target="_blank" rel="nofollow noopener" href="' + cleanText(link) + '">' + name + '</a>';
+  }
+  if (player.pointercrateName) {
+    return name;
+  }
+  return '';
+}
+
 function makeInfobox(player) {
   const name = cleanText(player.name);
   const picture = cleanText(player.image || defaultPicture);
@@ -378,8 +388,13 @@ function makeInfobox(player) {
   }
 
   const inputTypes = [];
+  const inputNames = [];
   for (let i = 0; i < inputs.length; i++) {
     inputTypes.push(cleanText(getInputTypeName(inputs[i].device)));
+    const inputName = getInputName(player, inputs[i]);
+    if (inputName !== '-') {
+      inputNames.push(cleanText(inputName));
+    }
   }
 
   let links = '';
@@ -394,10 +409,10 @@ function makeInfobox(player) {
   html += '<div><div class="infobox-title blue-title">' + name + '</div></div>';
   html += '<div><div class="infobox-image"><img id="playerPicture" src="' + picture + '" alt="' + name + '" referrerpolicy="no-referrer"></div></div>';
   html += '<div><div class="infobox-title blue-title small-title">Player Information</div></div>';
-  html += makeInfoboxRow('Name', cleanText(player.realName || ''));
+  html += makeInfoboxRow('Pointercrate', getPointercrateHtml(player));
   html += makeInfoboxRow('Nationality', country);
-  html += makeInfoboxRow('Born', cleanText(player.born || ''));
-  html += makeInfoboxRow('Input', inputTypes.join(', '));
+  html += makeInfoboxRow('Input Type', inputTypes.join(', '));
+  html += makeInfoboxRow('Input Name', inputNames.join(', '));
   if (links) {
     html += '<div><div class="infobox-title blue-title small-title">Links</div></div>';
     html += '<div><div class="infobox-links">' + links.trim() + '</div></div>';
@@ -414,7 +429,7 @@ function makeBio(player) {
 
   let html = '';
   for (let i = 0; i < paragraphs.length; i++) {
-    html += '<p>' + cleanText(paragraphs[i]) + '</p>';
+    html += '<p class="bio">' + cleanText(paragraphs[i]) + '</p>';
   }
   return html;
 }
@@ -521,7 +536,7 @@ function makeInput(input, number) {
   html += makeRapidTriggerTable(input.rapidTrigger);
   html += '</div></div>';
   if (input.notes) {
-    html += '<p>' + cleanText(input.notes) + '</p>';
+    html += '<p class="notes">' + cleanText(input.notes) + '</p>';
   }
   return html;
 }
@@ -840,6 +855,35 @@ function setupThemeButton() {
   updateButtonText();
 }
 
+function setupStyleButton() {
+  const page = document.documentElement;
+  const styleButton = document.getElementById('styleButton');
+
+  function updateButtonText() {
+    if (page.classList.contains('pointercrate')) {
+      styleButton.textContent = 'Simple';
+    } else {
+      styleButton.textContent = 'Pointercrate';
+    }
+  }
+
+  styleButton.addEventListener('click', function () {
+    page.classList.toggle('pointercrate');
+    let newStyle = 'simple';
+    if (page.classList.contains('pointercrate')) {
+      newStyle = 'pointercrate';
+    }
+    try {
+      localStorage.setItem('style', newStyle);
+    } catch (error) {
+      console.log(error);
+    }
+    updateButtonText();
+  });
+
+  updateButtonText();
+}
+
 function hideHtmlInUrl() {
   const path = window.location.pathname;
   const rest = window.location.search + window.location.hash;
@@ -854,6 +898,7 @@ function hideHtmlInUrl() {
 async function startPage() {
   hideHtmlInUrl();
   setupThemeButton();
+  setupStyleButton();
   setupSearch();
 
   try {

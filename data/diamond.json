@@ -1,5 +1,7 @@
 {
   "name": "Diamond",
+  "pointercrateName": "[TCD] Diamond",
+  "pointercrateLink": "https://pointercrate.com/demonlist/statsviewer/?player=35840",
   "country": "AL",
   "image": "https://yt3.googleusercontent.com/hUG8WOfq0jeubrZnQE9o1Wx_6lAR9DeBtlbd5aBO4PtGHtmMNTVGh_u5eFHq1wd6h7yXbjIozQ=s600-c-k-c0x00ffffff-no-rj",
   "links": {
@@ -15,6 +17,10 @@
     {
       "device": "keyboard",
       "label": "Wooting 80HE",
+      "keys": [
+        "Right"
+      ],
+      "layout": "wooting80he",
       "switches": "WS Flux Cullinan 35gf Magnetic Switches",
       "pollingRate": "8000 Hz",
       "rapidTrigger": {
@@ -30,5 +36,5 @@
     "fps": 960,
     "clickBetweenFrames": true
   },
-  "updated": "2026-12-23"
+  "updated": "2026-12-24"
 }

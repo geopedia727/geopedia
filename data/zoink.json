@@ -1,5 +1,7 @@
 {
   "name": "Zoink",
+  "pointercrateName": "[67] Zoink",
+  "pointercrateLink": "https://pointercrate.com/demonlist/statsviewer/?player=53408",
   "country": "US",
   "image": "https://yt3.googleusercontent.com/7dRaeXvPwbRaMj8m4FW3SSGofb2HqlLAv6PagjRNR8Xm8dGhrCqZQAQYRuwW_QFx3UMjTFjKqlQ=s600-c-k-c0x00ffffff-no-rj",
   "links": {
@@ -12,7 +14,6 @@
     "keyboard": "Wooting 80HE",
     "mouse": "Glorious Model O",
     "monitor": "Alienware AW2725DF"
-    
   },
   "inputs": [
     {
@@ -39,5 +40,5 @@
     "refreshRate": "360 Hz",
     "clickBetweenFrames": true
   },
-  "updated": "2026-12-23"
+  "updated": "2026-12-24"
 }

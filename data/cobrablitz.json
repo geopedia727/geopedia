@@ -1,5 +1,7 @@
 {
   "name": "cobrablitz",
+  "pointercrateName": "cobrablitz",
+  "pointercrateLink": "https://pointercrate.com/demonlist/statsviewer/?player=34641",
   "country": "JP",
   "image": "https://yt3.googleusercontent.com/S28NNs6fGY15r0rUor41dyxHfd_k-eQJ3WGfyGGBJR8zPtJ3Z0IIQx7WBV_Rq4KWt48xOuL3=s600-c-k-c0x00ffffff-no-rj",
   "links": {
@@ -31,5 +33,5 @@
     "refreshRate": "240 Hz",
     "clickBetweenFrames": true
   },
-  "updated": "2026-12-23"
+  "updated": "2026-12-24"
 }

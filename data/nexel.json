@@ -1,5 +1,7 @@
 {
   "name": "nexel",
+  "pointercrateName": "[TSC] Nexel",
+  "pointercrateLink": "https://pointercrate.com/demonlist/statsviewer/?player=42324",
   "country": "CA",
   "image": "https://yt3.googleusercontent.com/dUfuHO_aOBKMZht-WnTPCZyFb0V8dk99fyFt0w4ZieFoQjqpuKoX4iLP98DH0wLpG8ety0KSnw=s600-c-k-c0x00ffffff-no-rj",
   "links": {
@@ -31,5 +33,5 @@
     "refreshRate": "165 Hz",
     "clickBetweenFrames": true
   },
-  "updated": "2026-12-23"
+  "updated": "2026-12-24"
 }

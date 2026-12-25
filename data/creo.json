@@ -1,5 +1,7 @@
 {
   "name": "creo",
+  "pointercrateName": "creo",
+  "pointercrateLink": "https://pointercrate.com/demonlist/statsviewer/?player=58212",
   "country": "US",
   "image": "https://yt3.googleusercontent.com/fTOoM9zTprM285vouSECqcKAySnYYE8FRXqSS4EuCSe8VN0soYM-Cj0DyJuaUmCHcg5l29pH=s600-c-k-c0x00ffffff-no-rj",
   "links": {
@@ -40,5 +42,5 @@
     "refreshRate": "240 Hz",
     "clickBetweenFrames": true
   },
-  "updated": "2026-12-03"
+  "updated": "2026-12-24"
 }

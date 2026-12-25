@@ -1,6 +1,9 @@
 {
   "name": "rori",
+  "pointercrateName": "rori",
+  "pointercrateLink": "https://pointercrate.com/demonlist/statsviewer/?player=2764",
   "country": "US",
+  "image": "https://yt3.googleusercontent.com/ytc/AIdro_m3xBOYWg0gMVCTcqJioe55kwUFHuv3DcufzpkNlkhboZU=s600-c-k-c0x00ffffff-no-rj",
   "links": {
     "YouTube": "https://www.youtube.com/@rorigd/featured",
     "Twitch": "https://www.twitch.tv/rori",
@@ -34,6 +37,5 @@
     "refreshRate": "540 Hz",
     "clickBetweenFrames": true
   },
-  "image": "https://yt3.googleusercontent.com/ytc/AIdro_m3xBOYWg0gMVCTcqJioe55kwUFHuv3DcufzpkNlkhboZU=s600-c-k-c0x00ffffff-no-rj",
-  "updated": "2026-12-23"
+  "updated": "2026-12-24"
 }

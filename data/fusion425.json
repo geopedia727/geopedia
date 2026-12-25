@@ -1,5 +1,7 @@
 {
   "name": "fusion425",
+  "pointercrateName": "[BHO] fusion425",
+  "pointercrateLink": "https://pointercrate.com/demonlist/statsviewer/?player=39481",
   "country": "US",
   "image": "https://yt3.googleusercontent.com/Grbd0W8nr_fEoq40iS5FusiybFbpy6XV6ZrADmIURt_xz-sJAVp3e1S4gKP9oE76Zdb87pYu=s600-c-k-c0x00ffffff-no-rj",
   "links": {
@@ -33,5 +35,5 @@
     "refreshRate": "165 Hz",
     "clickBetweenFrames": true
   },
-  "updated": "2026-12-23"
+  "updated": "2026-12-24"
 }

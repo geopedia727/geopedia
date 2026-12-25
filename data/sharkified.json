@@ -1,5 +1,7 @@
 {
   "name": "sharkified",
+  "pointercrateName": "[GTS] Sharkified",
+  "pointercrateLink": "https://pointercrate.com/demonlist/statsviewer/?player=51084",
   "country": "US",
   "image": "https://yt3.googleusercontent.com/6LnBTy5hJSurxicL3VgK0QOpCmWz05kixWtw0SoqzgSlnFVBBAeTQvDCghsKR0ARUyo6EBvACQ=s600-c-k-c0x00ffffff-no-rj",
   "links": {
@@ -27,5 +29,5 @@
     "refreshRate": "360 Hz",
     "clickBetweenFrames": true
   },
-  "updated": "2026-12-23"
+  "updated": "2026-12-24"
 }

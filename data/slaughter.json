@@ -1,5 +1,7 @@
 {
   "name": "Slaughter",
+  "pointercrateName": "Slaughter",
+  "pointercrateLink": "https://pointercrate.com/demonlist/statsviewer/?player=42409",
   "country": "CA",
   "image": "https://yt3.googleusercontent.com/58S_YMJbK-ch8lM1i8LeGJBJj0BMtQT7lSgfos0jifXDfU0RbbpEiDZpWyYK9Jyzw-6io_3PGQ=s600-c-k-c0x00ffffff-no-rj",
   "links": {
@@ -36,5 +38,5 @@
     "refreshRate": "240 Hz",
     "clickBetweenFrames": true
   },
-  "updated": "2026-12-23"
+  "updated": "2026-12-24"
 }

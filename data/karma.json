@@ -1,5 +1,7 @@
 {
   "name": "Karma",
+  "pointercrateName": "Karmakaze",
+  "pointercrateLink": "https://pointercrate.com/demonlist/statsviewer/?player=42337",
   "country": "PT",
   "image": "https://yt3.googleusercontent.com/CjQALfiT2M75K53W9M7msrUoVzaSxdr3nqOPCWNWHDzKJqMcG3oWWGyp072ebfFfYitTATLMzw=s600-c-k-c0x00ffffff-no-rj",
   "links": {
@@ -33,5 +35,5 @@
     "refreshRate": "180 Hz",
     "clickBetweenFrames": true
   },
-  "updated": "2026-12-23"
+  "updated": "2026-12-24"
 }

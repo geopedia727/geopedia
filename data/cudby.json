@@ -1,5 +1,7 @@
 {
   "name": "cudby",
+  "pointercrateName": "[SARK] cudby",
+  "pointercrateLink": "https://pointercrate.com/demonlist/statsviewer/?player=51964",
   "country": "CA",
   "image": "https://yt3.googleusercontent.com/Wo5fg-8FFb04TdTMdF6CHj-pdGwHciBY1QEVDGrxw5vSrjeCWwxpUnkCfHaAoHPfGHd1bGW8=s600-c-k-c0x00ffffff-no-rj",
   "links": {
@@ -32,5 +34,5 @@
     "refreshRate": "240 Hz",
     "clickBetweenFrames": true
   },
-  "updated": "2026-12-23"
+  "updated": "2026-12-24"
 }

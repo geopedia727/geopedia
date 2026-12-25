@@ -474,7 +474,7 @@ function makeHardware(player) {
   }
 
   let html = makeHeading(2, 'Hardware', 'Hardware');
-  html += '<table class="wiki-table settings-table"><tbody>';
+  html += '<table class="wiki-table settings-table hardware-table"><tbody>';
   html += makeRow('Keyboard/Keypad', hardware.keyboard);
   html += makeRow('Mouse', hardware.mouse);
   html += makeRow('Monitor', hardware.monitor);

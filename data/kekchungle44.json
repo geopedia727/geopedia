@@ -1,0 +1,38 @@
+{
+  "name": "kekchungle44",
+  "country": "US",
+  "links": {
+    "YouTube": "https://www.youtube.com/@kekchungle44"
+  },
+  "bio": "Famous creator in The Bloop and Orbit",
+  "hardware": {
+    "keyboard": "Wooting 80HE",
+    "monitor": "LG 27GX790A-B"
+  },
+  "inputs": [
+    {
+      "device": "keyboard",
+      "label": "Wooting 80HE",
+      "keys": [
+        "Up",
+        "W"
+      ],
+      "layout": "wooting80he",
+      "switches": "Enzbro/BKswitches Modified 1.5mm Gateron Milky Yellow HE Switches",
+      "pollingRate": "8000 Hz",
+      "rapidTrigger": {
+        "enabled": true,
+        "actuation": "0.15 mm",
+        "press": "0.15 mm",
+        "release": "0.15 mm"
+      }
+    }
+  ],
+  "gameSettings": {
+    "fps": 720,
+    "refreshRate": "480 Hz",
+    "clickBetweenFrames": true
+  },
+  "image": "https://yt3.googleusercontent.com/6MTXAHIdAJ3MpPxDF_lvIs40HKrid3W3vvzYCDj0DCYzkEjGDE9iqElh1QFVT6WdD4esE0uKa0g=s600-c-k-c0x00ffffff-no-rj",
+  "updated": "2026-12-24"
+}
